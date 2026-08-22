@@ -1,4 +1,4 @@
-# Skills
+# Skills for Product Designers
 
 A collection of agent skills for product designers who build with an agent.
 
@@ -8,16 +8,30 @@ Fifteen skills across interface foundations, motion, and implementation.
 
 ## Install
 
-Skills live in `~/.claude/skills/` (available everywhere) or `<project>/.claude/skills/` (that project only).
+In Claude Code:
+
+```
+/plugin marketplace add arsyadcc/skills
+/plugin install skills@arsyadcc
+```
+
+That's it — all fifteen skills, updated with `/plugin marketplace update`.
+
+Plugin skills are namespaced, so the three manual ones are `/skills:prototype`, `/skills:review-animations`, and `/skills:pick-ui-library`. The other twelve load on their own and need no prefix.
+
+<details>
+<summary>Without the plugin system</summary>
+
+Symlink the skills into `~/.claude/skills/` (available everywhere) or `<project>/.claude/skills/` (that project only):
 
 ```bash
-git clone https://github.com/<you>/skills.git
+git clone https://github.com/arsyadcc/skills.git
 ln -s "$PWD/skills/skills/"* ~/.claude/skills/
 ```
 
-Symlinking means `git pull` updates every skill in place. Copy the folders instead if you'd rather pin them.
+Installed this way the skills are unnamespaced — `/prototype` rather than `/skills:prototype`. `git pull` updates them in place; copy the folders instead if you'd rather pin them.
 
-Verify with `/skills` in Claude Code.
+</details>
 
 ## The skills
 
@@ -69,9 +83,9 @@ Just describe what you want. The agent picks the skill.
 
 Invoke a manual skill by name:
 
-> `/prototype` a pricing card
-> `/review-animations`
-> `/pick-ui-library` I need a command menu
+> `/skills:prototype` a pricing card
+> `/skills:review-animations`
+> `/skills:pick-ui-library` I need a command menu
 
 Some skills take arguments. `improve-animations` accepts `quick`, `deep`, a category (`performance`, `easing`), `plan <description>`, `execute <plan>`, or `reconcile`.
 

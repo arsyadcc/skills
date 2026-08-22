@@ -1,0 +1,15 @@
+{
+  "name": "arsyadcc",
+  "description": "Agent skills for product designers building interfaces with a craft bar.",
+  "owner": {
+    "name": "Arsyad Fadly",
+    "email": "m@arsyad.cc"
+  },
+  "plugins": [
+    {
+      "name": "skills",
+      "source": "./",
+      "description": "15 skills for building interfaces with a craft bar: accessibility, color, typography, layout, motion, and Swift."
+    }
+  ]
+}
