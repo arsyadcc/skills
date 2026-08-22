@@ -1,7 +1,7 @@
 {
   "name": "skills",
   "description": "Agent skills for product designers — interface foundations, motion, and implementation, each carrying an exact craft bar.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Arsyad Fadly",
     "email": "m@arsyad.cc"
