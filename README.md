@@ -1,0 +1,90 @@
+# Skills
+
+A collection of agent skills for product designers who build with an agent.
+
+Agents write plausible interfaces. Plausible is the problem: an `ease-in` dropdown, a hit area two pixels too small, a gray ramp that collapses in dark mode, a modal that animates from `scale(0)`. Each one passes review and none of them feel right. These skills carry the taste — exact curves, exact ratios, exact thresholds — so the agent builds to a craft bar instead of to an average.
+
+Fifteen skills across interface foundations, motion, and implementation.
+
+## Install
+
+Skills live in `~/.claude/skills/` (available everywhere) or `<project>/.claude/skills/` (that project only).
+
+```bash
+git clone https://github.com/<you>/skills.git
+ln -s "$PWD/skills/skills/"* ~/.claude/skills/
+```
+
+Symlinking means `git pull` updates every skill in place. Copy the folders instead if you'd rather pin them.
+
+Verify with `/skills` in Claude Code.
+
+## The skills
+
+Most run on their own — the agent loads one when your request matches its description. Three are marked **manual**: they only run when you invoke them by name.
+
+### Interface foundations
+
+| Skill | For |
+| --- | --- |
+| `accessibility` | Keyboard paths, focus rings, screen readers, hit areas, form errors, reduced motion |
+| `colors` | Palette generation, ramps, light/dark theming, contrast (APCA and WCAG), token naming |
+| `typography` | Typeface pairing, type scales, line-height, measure, wrapping, truncation, OpenType |
+| `layout` | Structure, grouping, alignment, spacing, breakpoints, progressive disclosure, RTL |
+| `interface` | Routes a screen through all four domains above and returns one ranked verdict |
+
+Each domain skill owns its rules and hands off what it doesn't own — `colors` measures a contrast pair, `accessibility` decides whether it must pass. Every one ends in a findings table with severity, location, before/after, and a `Block` or `Approve` verdict.
+
+### Motion
+
+| Skill | For |
+| --- | --- |
+| `animate` | Build a web animation from scratch — gate, purpose, tool, properties, curve, interruption |
+| `animate-expo` | The same for React Native and Expo — Reanimated, gestures, haptics, the UI thread |
+| `apple-design` | Apple's physical motion translated to the web — springs, velocity handoff, rubber-banding, materials |
+| `review-animations` | **manual** · Review motion against a strict craft bar. Approval is earned |
+| `improve-animations` | Audit a codebase's motion and write self-contained plans another agent can execute |
+| `find-animation-opportunities` | Find what should animate but doesn't — and reject everything that shouldn't |
+| `animation-vocabulary` | "The bouncy thing when a popover opens" → *Pop in*. Names an effect so you can ask for it |
+
+The motion skills share one bar, drawn from [Emil Kowalski's](https://emilkowal.ski/) design engineering work. They agree on the curves, the durations, and when the right answer is no animation at all.
+
+### Building
+
+| Skill | For |
+| --- | --- |
+| `prototype` | **manual** · Build several genuinely different versions behind a picker, flip through them live, promote the winner |
+| `pick-ui-library` | **manual** · Curated picks for toasts, command menus, charts, drag and drop, virtualization, state |
+| `write-swift` | Modern Swift — value types, Swift 6 concurrency, generics, ARC, Swift Testing |
+
+## How to use them
+
+Just describe what you want. The agent picks the skill.
+
+> "Build the empty state for the projects list"
+> → `layout` and `typography` load on their own
+
+> "Make this drawer feel good"
+> → `animate` runs the gate first, and will tell you not to animate it if that's the honest answer
+
+Invoke a manual skill by name:
+
+> `/prototype` a pricing card
+> `/review-animations`
+> `/pick-ui-library` I need a command menu
+
+Some skills take arguments. `improve-animations` accepts `quick`, `deep`, a category (`performance`, `easing`), `plan <description>`, `execute <plan>`, or `reconcile`.
+
+## What these skills won't do
+
+They stop rather than guess. `animate` produces zero lines of code when the thing shouldn't animate — a keyboard shortcut, anything seen a hundred times a day. `find-animation-opportunities` expects to reject most candidates. Review skills mark a check they couldn't run as `Not verified` instead of asserting a pass, and never claim coverage they didn't inspect.
+
+That refusal is the point. An agent that says yes to everything is how interfaces end up over-animated and under-considered.
+
+## Contributing
+
+`CLAUDE.md` holds the conventions — structure, frontmatter, house voice, and the checks to run before you commit.
+
+## License
+
+MIT
