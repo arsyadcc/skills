@@ -33,6 +33,20 @@ Installed this way the skills are unnamespaced — `/prototype` rather than `/sk
 
 </details>
 
+<details>
+<summary>From npm, pinned to a version</summary>
+
+The same content is published as [`@arsyadcc/skills`](https://www.npmjs.com/package/@arsyadcc/skills). Point a marketplace entry at it when you want semver pinning rather than tracking `main`:
+
+```json
+{
+  "name": "skills",
+  "source": { "source": "npm", "package": "@arsyadcc/skills", "version": "^1.0.0" }
+}
+```
+
+</details>
+
 ## The skills
 
 Most run on their own — the agent loads one when your request matches its description. Three are marked **manual**: they only run when you invoke them by name.

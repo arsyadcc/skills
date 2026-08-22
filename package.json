@@ -1,0 +1,32 @@
+{
+  "name": "@arsyadcc/skills",
+  "version": "1.0.0",
+  "description": "Agent skills for product designers building interfaces with a craft bar — accessibility, color, typography, layout, motion, and Swift.",
+  "license": "MIT",
+  "author": "Arsyad Fadly <m@arsyad.cc>",
+  "homepage": "https://github.com/arsyadcc/skills#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arsyadcc/skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arsyadcc/skills/issues"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "agent-skills",
+    "claude-plugin",
+    "design",
+    "design-engineering",
+    "animation",
+    "accessibility",
+    "typography"
+  ],
+  "files": [
+    ".claude-plugin",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ]
+}
