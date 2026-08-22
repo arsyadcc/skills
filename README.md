@@ -11,54 +11,13 @@ Fifteen skills across interface foundations, motion, and implementation.
 
 ## Install
 
-### As a Claude Code plugin
-
-```
-/plugin marketplace add arsyadcc/skills
-/plugin install skills@arsyadcc
-```
-
-That's it — all fifteen skills, updated with `/plugin marketplace update`.
-
-Plugin skills are namespaced, so the three manual ones are `/skills:prototype`, `/skills:review-animations`, and `/skills:pick-ui-library`. The other twelve load on their own and need no prefix.
-
-### Or with npx
-
-Works in Claude Code and about twenty other agents — Cursor, Codex, Cline, Amp, OpenCode:
-
 ```bash
 npx skills@latest add arsyadcc/skills --all
 ```
 
-Add `-g` to install into `~` instead of the current project, or pick individual skills with `--skill animate --skill colors`.
+All fifteen, into the current project. Add `-g` for `~` instead, or `--skill animate --skill colors` to pick individual ones.
 
-This installs into `.agents/skills/` and symlinks `.claude/skills/`, so the skills are **unnamespaced** — `/prototype`, not `/skills:prototype`.
-
-<details>
-<summary>Or by hand</summary>
-
-```bash
-git clone https://github.com/arsyadcc/skills.git
-ln -s "$PWD/skills/skills/"* ~/.claude/skills/
-```
-
-Also unnamespaced. `git pull` updates them in place; copy the folders instead if you'd rather pin them.
-
-</details>
-
-<details>
-<summary>From npm, pinned to a version</summary>
-
-The same content ships as [`@arsyadcc/skills`](https://www.npmjs.com/package/@arsyadcc/skills) on npm. Point a marketplace entry at it when you want semver pinning rather than tracking `main`:
-
-```json
-{
-  "name": "skills",
-  "source": { "source": "npm", "package": "@arsyadcc/skills", "version": "^1.0.0" }
-}
-```
-
-</details>
+Works in Claude Code and about twenty other agents — Cursor, Codex, Cline, Amp, OpenCode.
 
 ## The skills
 
@@ -110,9 +69,9 @@ Just describe what you want. The agent picks the skill.
 
 Invoke a manual skill by name:
 
-> `/skills:prototype` a pricing card
-> `/skills:review-animations`
-> `/skills:pick-ui-library` I need a command menu
+> `/prototype` a pricing card
+> `/review-animations`
+> `/pick-ui-library` I need a command menu
 
 Some skills take arguments. `improve-animations` accepts `quick`, `deep`, a category (`performance`, `easing`), `plan <description>`, `execute <plan>`, or `reconcile`.
 
