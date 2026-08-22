@@ -11,7 +11,7 @@ Fifteen skills across interface foundations, motion, and implementation.
 
 ## Install
 
-In Claude Code:
+### As a Claude Code plugin
 
 ```
 /plugin marketplace add arsyadcc/skills
@@ -22,17 +22,27 @@ That's it — all fifteen skills, updated with `/plugin marketplace update`.
 
 Plugin skills are namespaced, so the three manual ones are `/skills:prototype`, `/skills:review-animations`, and `/skills:pick-ui-library`. The other twelve load on their own and need no prefix.
 
-<details>
-<summary>Without the plugin system</summary>
+### Or with npx
 
-Symlink the skills into `~/.claude/skills/` (available everywhere) or `<project>/.claude/skills/` (that project only):
+Works in Claude Code and about twenty other agents — Cursor, Codex, Cline, Amp, OpenCode:
+
+```bash
+npx skills@latest add arsyadcc/skills --all
+```
+
+Add `-g` to install into `~` instead of the current project, or pick individual skills with `--skill animate --skill colors`.
+
+This installs into `.agents/skills/` and symlinks `.claude/skills/`, so the skills are **unnamespaced** — `/prototype`, not `/skills:prototype`.
+
+<details>
+<summary>Or by hand</summary>
 
 ```bash
 git clone https://github.com/arsyadcc/skills.git
 ln -s "$PWD/skills/skills/"* ~/.claude/skills/
 ```
 
-Installed this way the skills are unnamespaced — `/prototype` rather than `/skills:prototype`. `git pull` updates them in place; copy the folders instead if you'd rather pin them.
+Also unnamespaced. `git pull` updates them in place; copy the folders instead if you'd rather pin them.
 
 </details>
 
