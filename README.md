@@ -1,5 +1,8 @@
 # Skills for Product Designers
 
+[![npm](https://img.shields.io/npm/v/@arsyadcc/skills?color=cb3837&logo=npm)](https://www.npmjs.com/package/@arsyadcc/skills)
+[![license](https://img.shields.io/npm/l/@arsyadcc/skills?color=0a7)](LICENSE)
+
 A collection of agent skills for product designers who build with an agent.
 
 Agents write plausible interfaces. Plausible is the problem: an `ease-in` dropdown, a hit area two pixels too small, a gray ramp that collapses in dark mode, a modal that animates from `scale(0)`. Each one passes review and none of them feel right. These skills carry the taste — exact curves, exact ratios, exact thresholds — so the agent builds to a craft bar instead of to an average.
@@ -36,7 +39,7 @@ Installed this way the skills are unnamespaced — `/prototype` rather than `/sk
 <details>
 <summary>From npm, pinned to a version</summary>
 
-The same content is published as [`@arsyadcc/skills`](https://www.npmjs.com/package/@arsyadcc/skills). Point a marketplace entry at it when you want semver pinning rather than tracking `main`:
+The same content ships as [`@arsyadcc/skills`](https://www.npmjs.com/package/@arsyadcc/skills) on npm. Point a marketplace entry at it when you want semver pinning rather than tracking `main`:
 
 ```json
 {
